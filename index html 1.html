@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Rafi Prama | Junior Developer &amp; Portfolio</title>
+  <meta name="description" content="Personal outer-space dark mode portfolio of Muhammad Rafi Prama — Junior Developer, Information Systems Student, Database &amp; SQL Enthusiast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <!-- Latar Cosmic Luar Angkasa: Bintang, Meteor & Cahaya Nebula -->
+  <div class="cosmic-bg" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="space-vignette"></div>
+    <div class="nebula-orb orb-1"></div>
+    <div class="nebula-orb orb-2"></div>
+    <div class="nebula-orb orb-3"></div>
+    <div class="cosmic-grid"></div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+  </div>
+
+  <!-- 1. PRELOADER -->
+  <div id="preloader" class="preloader" aria-label="Loading screen">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-percent">
+        <span id="preloader-num">0</span><span class="accent-blue">%</span>
+      </div>
+      <div class="preloader-track">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <p id="preloader-status" class="preloader-status" data-bind="preloader.status">Initializing orbit...</p>
+    </div>
+  </div>
+
+  <!-- 2. NAVBAR MELAYANG DI TENGAH ATAS DENGAN GLOW BIRU -->
+  <header id="navbar" class="navbar-wrapper">
+    <nav class="navbar-pill glass-panel" aria-label="Main navigation">
+      <a href="#home" class="nav-brand-dot" title="Back to top" aria-label="Home">
+        <span class="brand-pulse"></span>
+      </a>
+      <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#home" class="nav-link active" data-section="home" data-bind="nav.home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about" data-bind="nav.about">About</a></li>
+        <li><a href="#portfolio" class="nav-link" data-section="portfolio" data-bind="nav.portfolio">Portfolio</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact" data-bind="nav.contact">Contact</a></li>
+      </ul>
+      <button id="audio-toggle" class="audio-btn" type="button" title="Toggle Space Ambient Sound" aria-label="Toggle space ambient sound">
+        <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round"/>
+          <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round"/>
+        </svg>
+        <svg id="icon-sound-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <!-- Sisi Kiri: Nama Besar & Auto-Typewriter -->
+        <div class="hero-left reveal">
+          <div class="hero-status-pill">
+            <span class="status-beacon" aria-hidden="true"></span>
+            <span data-bind="hero.status">Open to Opportunities &amp; Collaboration</span>
+          </div>
+
+          <p class="hero-kicker" data-bind="hero.kicker">Hello World, I am</p>
+
+          <h1 class="hero-name" data-bind="profile.name">Muhammad Rafi Prama</h1>
+
+          <div class="typewriter-wrap">
+            <span class="typewriter-prefix" aria-hidden="true">&gt;_</span>
+            <p class="typewriter-line" aria-live="polite">
+              <span id="hero-typewriter"></span><span class="typewriter-cursor">|</span>
+            </p>
+            <button id="btn-edit-roles" class="edit-inline-btn edit-only" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Edit Roles
+            </button>
+          </div>
+
+          <p class="hero-desc" data-bind="hero.description">
+            Driven by curiosity for structured data and clean interfaces, I design normalized relational databases and responsive web experiences. Combining analytical thinking with practical coding to turn complex ideas into dependable software.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">
+              <span data-bind="hero.ctaProjects">View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-glass">
+              <span data-bind="hero.ctaContact">Contact Me</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+            </a>
+            <button id="btn-download-cv" class="btn btn-glass-subtle" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-bind="hero.ctaCv">View / Print CV</span>
+            </button>
+          </div>
+
+          <div class="hero-social-row">
+            <div class="social-row-label">
+              <span data-bind="hero.findMeLabel">FIND ME</span>
+              <button id="btn-edit-socials-hero" class="edit-mini-icon-btn edit-only" type="button" title="Manage social links">✎</button>
+            </div>
+            <div id="hero-socials" class="hero-socials"></div>
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Lanyard ID Card 3D Tilt + Orbit Rings -->
+        <div class="hero-right reveal reveal-delay">
+          <div class="hero-orbit-scene" aria-hidden="true">
+            <div class="orbit-ring orbit-ring-1"><span class="orbit-node"></span></div>
+            <div class="orbit-ring orbit-ring-2"><span class="orbit-node orbit-node-cyan"></span></div>
+            <div class="orbit-ring orbit-ring-3"></div>
+            <div class="orbit-core-glow"></div>
+          </div>
+
+          <div id="id-card-wrapper" class="lanyard-assembly">
+            <div class="lanyard-strap">
+              <div class="strap-pattern">
+                <span data-bind="idCard.strapText">RAFI PRAMA • UMSU • INFORMATION SYSTEMS •&nbsp;</span>
+                <span data-bind="idCard.strapText" aria-hidden="true">RAFI PRAMA • UMSU • INFORMATION SYSTEMS •&nbsp;</span>
+              </div>
+            </div>
+            <div class="lanyard-clip">
+              <div class="clip-ring"></div>
+              <div class="clip-body"></div>
+              <div class="clip-hook"></div>
+            </div>
+
+            <div class="id-card-perspective">
+              <article id="id-card" class="id-card">
+                <div class="id-card-slot"></div>
+                <div id="id-card-glare" class="id-card-glare"></div>
+
+                <div class="id-card-top">
+                  <span class="id-top-kicker" data-bind="idCard.kicker">SYSTEMS • SQL • WEB</span>
+                  <h2 class="id-top-title" data-bind="idCard.headerTitle">DEVELOPER</h2>
+                </div>
+
+                <div class="id-card-body">
+                  <div class="id-side-strip">
+                    <span data-bind="idCard.sideText">INFORMATION SYSTEMS</span>
+                  </div>
+                  <div id="id-card-photo-wrap" class="id-photo-frame editable-img-wrap" data-img-target="profile.idCardPhoto">
+                    <img id="id-card-photo" src="assets/profile-rafi.jpg" alt="Muhammad Rafi Prama ID Portrait" />
+                    <div class="img-edit-overlay">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      <span>Change Photo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="id-name-plate">
+                  <div class="id-name-text" data-bind="profile.name">Muhammad Rafi Prama</div>
+                  <div class="id-role-text" data-bind="idCard.roleBadge">Junior Developer • UMSU</div>
+                </div>
+
+                <div class="id-card-footer">
+                  <div class="id-brand-mark">
+                    <span class="id-dot"></span>
+                    <span data-bind="idCard.footerText">PORTFOLIO '26</span>
+                  </div>
+                  <div class="id-barcode" aria-hidden="true"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About Me">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- 4. ABOUT ME SECTION -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">GET TO KNOW ME</span>
+          <h2 data-bind="about.heading">About Me</h2>
+          <p class="section-sub" data-bind="about.subheading">Background, education, experience, and milestones along my journey in tech.</p>
+        </div>
+
+        <!-- 3 Kolom Utama -->
+        <div class="about-three-col reveal">
+          <div class="about-left-col">
+            <span class="about-greeting accent-blue" data-bind="about.greeting">Hi, I'm</span>
+            <h3 class="about-name" data-bind="profile.name">Muhammad Rafi Prama</h3>
+            <ul class="about-quick-facts">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Medan, Indonesia</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Information Systems · 2026</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Web &amp; Database Dev</span>
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-bind="about.ctaContact">Contact Me</span>
+            </a>
+          </div>
+
+          <div class="about-center-col">
+            <div class="about-photo-halo">
+              <div id="about-photo-wrap" class="about-photo-frame editable-img-wrap" data-img-target="profile.aboutPhoto">
+                <img id="about-photo" src="assets/profile-rafi.jpg" alt="Muhammad Rafi Prama Portrait" />
+                <div class="about-photo-fade" aria-hidden="true"></div>
+                <div class="img-edit-overlay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span>Change Photo</span>
+                </div>
+              </div>
+              <div class="about-photo-badge glass-panel">
+                <span class="badge-dot"></span>
+                <span>Junior Developer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right-col">
+            <p class="about-bio" data-bind="about.bio1">
+              I am an Information Systems student at Universitas Muhammadiyah Sumatra Utara (UMSU), Class of 2026, passionate about building well-structured databases and functional web applications. I enjoy translating real-world workflows into normalized relational schemas, clean SQL queries, and intuitive interfaces.
+            </p>
+            <p class="about-bio" data-bind="about.bio2">
+              Working with tools like MySQL, MariaDB, PHP, C++, HTML, CSS, and JavaScript, I focus on writing maintainable logic and delivering solutions that are fast, clear, and dependable across devices.
+            </p>
+            <div class="about-skill-chips" aria-label="Core technologies">
+              <span>MySQL</span>
+              <span>MariaDB</span>
+              <span>PHP</span>
+              <span>C++</span>
+              <span>JavaScript</span>
+              <span>HTML &amp; CSS</span>
+            </div>
+            <a href="#portfolio" class="btn btn-glass btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span data-bind="about.ctaProjects">View Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2 Kolom Education & Experience -->
+        <div class="timeline-grid reveal">
+          <div class="timeline-col">
+            <div class="timeline-header">
+              <div class="timeline-title-wrap">
+                <span class="timeline-head-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <h3 data-bind="about.eduHeading">Education</h3>
+              </div>
+              <button id="btn-add-edu" class="edit-action-btn edit-only" type="button">+ Add Education</button>
+            </div>
+            <div id="education-list" class="timeline-list"></div>
+          </div>
+
+          <div class="timeline-col">
+            <div class="timeline-header">
+              <div class="timeline-title-wrap">
+                <span class="timeline-head-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+                <h3 data-bind="about.expHeading">Experience</h3>
+              </div>
+              <button id="btn-add-exp" class="edit-action-btn edit-only" type="button">+ Add Experience</button>
+            </div>
+            <div id="experience-list" class="timeline-list"></div>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Counter Statistik Otomatis -->
+        <div class="stats-grid reveal">
+          <button type="button" class="stat-card glass-panel" data-jump-tab="projects">
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="stat-projects-count" class="stat-number">0</span>
+            </div>
+            <div class="stat-bottom">
+              <div>
+                <div class="stat-label" data-bind="stats.projectsLabel">PROJECTS</div>
+                <div class="stat-desc" data-bind="stats.projectsDesc">Systems &amp; apps built</div>
+              </div>
+              <span class="stat-arrow">↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card glass-panel" data-jump-tab="certificates">
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="stat-certificates-count" class="stat-number">0</span>
+            </div>
+            <div class="stat-bottom">
+              <div>
+                <div class="stat-label" data-bind="stats.certsLabel">CERTIFICATES</div>
+                <div class="stat-desc" data-bind="stats.certsDesc">Validated skills &amp; webinars</div>
+              </div>
+              <span class="stat-arrow">↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card glass-panel" data-jump-tab="achievements">
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="stat-achievements-count" class="stat-number">0</span>
+            </div>
+            <div class="stat-bottom">
+              <div>
+                <div class="stat-label" data-bind="stats.achievementsLabel">ACHIEVEMENTS</div>
+                <div class="stat-desc" data-bind="stats.achievementsDesc">Honors &amp; milestones</div>
+              </div>
+              <span class="stat-arrow">↗</span>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card glass-panel" data-jump-tab="techstack">
+            <div class="stat-top">
+              <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+              <span id="stat-tech-count" class="stat-number">0</span>
+            </div>
+            <div class="stat-bottom">
+              <div>
+                <div class="stat-label" data-bind="stats.techLabel">TECH STACK</div>
+                <div class="stat-desc" data-bind="stats.techDesc">Tools &amp; languages used</div>
+              </div>
+              <span class="stat-arrow">↗</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Widget Playlist Musik Cosmic Focus -->
+        <div class="music-grid reveal">
+          <div class="music-intro">
+            <h3 class="music-heading">
+              <span data-bind="music.heading1">A little music.</span><br />
+              <span class="accent-blue" data-bind="music.heading2">A lot of ideas.</span>
+            </h3>
+            <p class="music-sub" data-bind="music.subtitle">
+              Soundtracks that accompany late-night SQL modeling, debugging, and building clean interfaces.
+            </p>
+            <div class="music-intro-actions">
+              <a id="music-spotify-btn" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" class="spotify-green"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                <span data-bind="music.buttonLabel">Daily Rotation on Spotify</span>
+              </a>
+              <button id="btn-edit-music" class="edit-action-btn edit-only" type="button">Edit Playlist / Embed</button>
+            </div>
+          </div>
+
+          <div id="music-card" class="music-card glass-panel">
+            <!-- Mode Tracklist Statis + Preview Ambient Synth -->
+            <div id="music-static-view">
+              <div class="music-card-header">
+                <div id="music-cover-wrap" class="music-cover editable-img-wrap" data-img-target="music.cover">
+                  <img id="music-cover-img" src="assets/playlist-cover.svg" alt="FocusMode Playlist Cover" />
+                  <div class="img-edit-overlay img-edit-compact">✎</div>
+                </div>
+                <div class="music-meta">
+                  <h4 id="music-playlist-title" data-bind="music.title">FocusMode</h4>
+                  <p id="music-playlist-creator" data-bind="music.creator">Rafi Prama</p>
+                  <div class="music-meta-badges">
+                    <span class="saved-badge">● Saved Playlist</span>
+                    <button id="music-preview-btn" class="play-mini-btn" type="button" aria-label="Play space ambient preview">
+                      <span id="music-preview-label">▶ Play Ambient</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="equalizer" id="music-equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div id="music-tracklist" class="tracklist"></div>
+              <div id="music-controls-edit" class="edit-only-row edit-only">
+                <button id="btn-add-track" class="edit-action-btn" type="button">+ Add Track</button>
+              </div>
+            </div>
+
+            <!-- Mode Embed Spotify Opsional -->
+            <div id="music-embed-view" class="hidden">
+              <iframe id="music-spotify-embed" src="" width="100%" height="292" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify Playlist Embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PORTFOLIO SECTION -->
+    <section id="portfolio" class="section portfolio-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">SELECTED WORKS &amp; SKILLS</span>
+          <h2 data-bind="portfolio.heading">Portfolio</h2>
+          <p class="section-sub">Explore my projects, certificates, achievements, and technology stack.</p>
+        </div>
+
+        <!-- 4 Tab Filter Aktif -->
+        <div class="portfolio-tabs-wrap reveal">
+          <div id="portfolio-tabs" class="portfolio-tabs glass-panel" role="tablist" aria-label="Portfolio categories">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-bind="portfolio.tabProjects">Projects</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="certificates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-2.5L17 22l-1.5-8.5" stroke-linejoin="round"/></svg>
+              <span data-bind="portfolio.tabCertificates">Certificates</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="achievements">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2z" stroke-linejoin="round"/></svg>
+              <span data-bind="portfolio.tabAchievements">Achievements</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="techstack">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span data-bind="portfolio.tabTechStack">Tech Stack</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bar Tambah Item Saat Edit Mode Aktif -->
+        <div id="portfolio-edit-bar" class="portfolio-edit-bar edit-only">
+          <span id="portfolio-edit-hint" class="edit-hint-pill">Managing Projects</span>
+          <button id="btn-add-portfolio-item" class="btn btn-primary btn-sm" type="button">+ Add Project</button>
+        </div>
+
+        <div id="portfolio-grid" class="portfolio-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">LET'S CONNECT</span>
+          <h2 data-bind="contact.heading">Contact Me</h2>
+          <p class="section-sub">Open for internships, collaborative projects, or just a friendly tech chat.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <!-- Sisi Kiri: Form Kontak + Kartu Sosial -->
+          <div class="contact-left">
+            <div class="contact-card glass-panel">
+              <h3 class="card-title accent-blue" data-bind="contact.formTitle">Get in Touch</h3>
+              <p class="card-subtitle" data-bind="contact.formSubtitle">Have a question, project idea, or opportunity? Drop a message below.</p>
+
+              <form id="contact-form" class="cosmic-form" novalidate>
+                <div class="field-group">
+                  <label for="contact-name" data-bind="contact.labelName">Name</label>
+                  <div class="input-with-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <input id="contact-name" type="text" placeholder="Your Name" required />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-email" data-bind="contact.labelEmail">Email</label>
+                  <div class="input-with-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <input id="contact-email" type="email" placeholder="your@email.com" required />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-message" data-bind="contact.labelMessage">Message</label>
+                  <div class="input-with-icon textarea-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <textarea id="contact-message" rows="4" placeholder="Write your message here..." required></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+                  <span data-bind="contact.btnSend">Send Message</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="find-me-cards-wrap">
+              <div class="social-row-label">
+                <span data-bind="contact.findMeLabel">FIND ME</span>
+                <button id="btn-edit-socials-contact" class="edit-mini-icon-btn edit-only" type="button" title="Manage social links">✎</button>
+              </div>
+              <div id="contact-socials" class="social-cards-stack"></div>
+            </div>
+          </div>
+
+          <!-- Sisi Kanan: Komentar / Guestbook Interaktif -->
+          <div class="contact-right">
+            <div class="contact-card glass-panel guestbook-card">
+              <div class="guestbook-header">
+                <span class="guestbook-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </span>
+                <h3>
+                  <span data-bind="contact.guestbookTitle">Comments</span>
+                  <span class="comment-count-badge">(<span id="comment-count">0</span>)</span>
+                </h3>
+              </div>
+
+              <form id="comment-form" class="cosmic-form" novalidate>
+                <div class="field-group">
+                  <label for="comment-name" data-bind="contact.gbNameLabel">Name</label>
+                  <input id="comment-name" type="text" placeholder="Enter your name" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="comment-text" data-bind="contact.gbCommentLabel">Comment</label>
+                  <textarea id="comment-text" rows="4" placeholder="Write your comment here..." required></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label data-bind="contact.gbPhotoLabel">Profile Photo (optional)</label>
+                  <label class="file-upload-btn" for="comment-avatar-input">
+                    <img id="comment-avatar-preview" class="upload-mini-preview hidden" src="" alt="Avatar preview" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <span id="comment-avatar-label">Choose Profile Photo</span>
+                  </label>
+                  <input id="comment-avatar-input" type="file" accept="image/*" hidden />
+                  <small class="field-hint">Auto-compressed for browser storage (localStorage).</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+                  <span data-bind="contact.gbBtnPost">Post Comment</span>
+                </button>
+              </form>
+
+              <div class="guestbook-divider"></div>
+              <div id="comment-list" class="comment-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <span class="footer-brand-icon">&lt;/&gt;</span>
+            <span data-bind="footer.brand">RafiPrama.dev</span>
+          </div>
+          <p class="footer-tagline" data-bind="footer.tagline">
+            Building structured databases, clean SQL systems, and modern responsive web experiences.
+          </p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 data-bind="footer.navTitle">NAVIGATION</h4>
+          <ul>
+            <li><a href="#home" data-bind="nav.home">Home</a></li>
+            <li><a href="#about" data-bind="nav.about">About</a></li>
+            <li><a href="#portfolio" data-bind="nav.portfolio">Portfolio</a></li>
+            <li><a href="#contact" data-bind="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-social-col">
+          <h4>CONNECT</h4>
+          <div id="footer-socials" class="footer-socials"></div>
+          <button id="btn-reset-data" class="footer-reset-btn" type="button">Reset Saved Data</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year">2026</span> <span data-bind="profile.name">Muhammad Rafi Prama</span>. Crafted in deep space dark mode.</p>
+        <a href="#home" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Edit Mode Toggle FAB -->
+  <button id="edit-mode-toggle" class="edit-fab glass-panel" type="button" title="Toggle Portfolio Edit Mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span id="edit-fab-label">Edit Mode</span>
+  </button>
+
+  <!-- Hidden file input untuk upload gambar saat Edit Mode -->
+  <input id="global-image-input" type="file" accept="image/*" hidden />
+
+  <!-- Reusable Cosmic Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button id="modal-close" class="modal-close-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
