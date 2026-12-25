@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475">
+  <defs>
+    <radialGradient id="abg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#0f2354"/>
+      <stop offset="55%" stop-color="#050b19"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="475" fill="url(#abg)"/>
+  <circle cx="400" cy="230" r="190" fill="#2563eb" opacity="0.14" filter="url(#nodeGlow)"/>
+  <!-- Orbit guides -->
+  <ellipse cx="400" cy="238" rx="310" ry="120" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-dasharray="6 10"/>
+  <ellipse cx="400" cy="238" rx="220" ry="170" fill="none" stroke="#6366f1" stroke-opacity="0.14"/>
+  <!-- Binary Tree / Graph Connections -->
+  <g stroke="url(#edge)" stroke-width="2.6" stroke-opacity="0.8" stroke-linecap="round">
+    <line x1="400" y1="88" x2="250" y2="190"/>
+    <line x1="400" y1="88" x2="550" y2="190"/>
+    <line x1="250" y1="190" x2="160" y2="300"/>
+    <line x1="250" y1="190" x2="328" y2="300"/>
+    <line x1="550" y1="190" x2="472" y2="300"/>
+    <line x1="550" y1="190" x2="640" y2="300"/>
+    <line x1="160" y1="300" x2="112" y2="392"/>
+    <line x1="160" y1="300" x2="210" y2="392"/>
+    <line x1="328" y1="300" x2="294" y2="392"/>
+    <line x1="328" y1="300" x2="378" y2="392"/>
+    <line x1="472" y1="300" x2="424" y2="392"/>
+    <line x1="472" y1="300" x2="518" y2="392"/>
+    <line x1="640" y1="300" x2="594" y2="392"/>
+    <line x1="640" y1="300" x2="690" y2="392"/>
+  </g>
+  <!-- Highlighted Traversal Path -->
+  <path d="M400 88 L250 190 L328 300 L294 392" fill="none" stroke="#bae6fd" stroke-width="4" filter="url(#nodeGlow)"/>
+  <!-- Nodes -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="400" cy="88" r="24" fill="#071535" stroke="#7dd3fc" stroke-width="3"/>
+    <circle cx="250" cy="190" r="20" fill="#071535" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="550" cy="190" r="20" fill="#071535" stroke="#60a5fa" stroke-width="2.5"/>
+    <circle cx="160" cy="300" r="16" fill="#071535" stroke="#3b82f6" stroke-width="2.2"/>
+    <circle cx="328" cy="300" r="16" fill="#071535" stroke="#7dd3fc" stroke-width="2.6"/>
+    <circle cx="472" cy="300" r="16" fill="#071535" stroke="#60a5fa" stroke-width="2.2"/>
+    <circle cx="640" cy="300" r="16" fill="#071535" stroke="#818cf8" stroke-width="2.2"/>
+    <circle cx="112" cy="392" r="11" fill="#0b1f49" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="210" cy="392" r="11" fill="#0b1f49" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="294" cy="392" r="13" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2.2"/>
+    <circle cx="378" cy="392" r="11" fill="#0b1f49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="424" cy="392" r="11" fill="#0b1f49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="518" cy="392" r="11" fill="#0b1f49" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="594" cy="392" r="11" fill="#0b1f49" stroke="#6366f1" stroke-width="2"/>
+    <circle cx="690" cy="392" r="11" fill="#0b1f49" stroke="#38bdf8" stroke-width="2"/>
+  </g>
+</svg>

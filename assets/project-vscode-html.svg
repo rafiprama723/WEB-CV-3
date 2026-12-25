@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475">
+  <defs>
+    <radialGradient id="vbg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#0d234f"/>
+      <stop offset="55%" stop-color="#050b1a"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </radialGradient>
+    <linearGradient id="vscBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="vglow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="475" fill="url(#vbg)"/>
+  <circle cx="170" cy="120" r="140" fill="#2563eb" opacity="0.16" filter="url(#vglow)"/>
+  <circle cx="640" cy="360" r="140" fill="#0ea5e9" opacity="0.14" filter="url(#vglow)"/>
+
+  <!-- VS Code Window -->
+  <g transform="translate(88 54)">
+    <rect width="624" height="368" rx="16" fill="#071024" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.6"/>
+    <!-- Title Bar -->
+    <rect width="624" height="38" rx="16" fill="#0b1734"/>
+    <rect y="20" width="624" height="18" fill="#0b1734"/>
+    <circle cx="22" cy="19" r="5" fill="#f43f5e" opacity="0.85"/>
+    <circle cx="40" cy="19" r="5" fill="#fbbf24" opacity="0.85"/>
+    <circle cx="58" cy="19" r="5" fill="#34d399" opacity="0.85"/>
+    <text x="312" y="23" text-anchor="middle" fill="#93c5fd" font-family="Consolas, monospace" font-size="12" opacity="0.9">index.html — Visual Studio Code</text>
+
+    <!-- Activity Bar -->
+    <rect x="0" y="38" width="44" height="330" fill="#050b19"/>
+    <rect x="13" y="58" width="18" height="22" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="22" cy="106" r="8" fill="none" stroke="#475569" stroke-width="2"/>
+    <path d="M15 142 L29 142 M15 150 L25 150" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Sidebar Explorer -->
+    <rect x="44" y="38" width="136" height="330" fill="#060e20" stroke="#1e293b" stroke-width="1"/>
+    <text x="58" y="64" fill="#64748b" font-family="Consolas, monospace" font-size="10" font-weight="bold">EXPLORER</text>
+    <rect x="52" y="76" width="120" height="26" rx="6" fill="#172b59"/>
+    <text x="64" y="93" fill="#e0f2fe" font-family="Consolas, monospace" font-size="11">&lt;/&gt; index.html</text>
+    <text x="64" y="120" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">#  style.css</text>
+    <text x="64" y="144" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">JS script.js</text>
+    <text x="64" y="168" fill="#64748b" font-family="Consolas, monospace" font-size="11">▾  assets/</text>
+
+    <!-- Editor Tabs -->
+    <rect x="180" y="38" width="444" height="34" fill="#081229"/>
+    <rect x="180" y="38" width="132" height="34" fill="#0d1d42"/>
+    <rect x="180" y="38" width="132" height="2.5" fill="#38bdf8"/>
+    <text x="200" y="59" fill="#e0f2fe" font-family="Consolas, monospace" font-size="11">index.html  ×</text>
+    <text x="332" y="59" fill="#64748b" font-family="Consolas, monospace" font-size="11">style.css</text>
+
+    <!-- Line Numbers + Highlighted HTML Code -->
+    <g font-family="Consolas, monospace" font-size="13">
+      <text x="196" y="102" fill="#475569">01</text>
+      <text x="196" y="128" fill="#475569">02</text>
+      <text x="196" y="154" fill="#475569">03</text>
+      <text x="196" y="180" fill="#475569">04</text>
+      <text x="196" y="206" fill="#475569">05</text>
+      <text x="196" y="232" fill="#475569">06</text>
+      <text x="196" y="258" fill="#475569">07</text>
+      <text x="196" y="284" fill="#475569">08</text>
+      <text x="196" y="310" fill="#475569">09</text>
+      <text x="196" y="336" fill="#475569">10</text>
+
+      <text x="226" y="102"><tspan fill="#64748b">&lt;!DOCTYPE </tspan><tspan fill="#38bdf8">html</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="226" y="128"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">html</tspan> <tspan fill="#7dd3fc">lang</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#34d399">"en"</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="226" y="154"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">body</tspan> <tspan fill="#7dd3fc">class</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#34d399">"cosmic-dark"</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="246" y="180"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">header</tspan> <tspan fill="#7dd3fc">class</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#34d399">"navbar-glow"</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="266" y="206"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">nav</tspan><tspan fill="#64748b">&gt;</tspan><tspan fill="#f8fafc">Muhammad Rafi Prama</tspan><tspan fill="#64748b">&lt;/</tspan><tspan fill="#60a5fa">nav</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="246" y="232"><tspan fill="#64748b">&lt;/</tspan><tspan fill="#60a5fa">header</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="246" y="258"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">section</tspan> <tspan fill="#7dd3fc">id</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#34d399">"portfolio"</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="266" y="284"><tspan fill="#64748b">&lt;</tspan><tspan fill="#60a5fa">h1</tspan><tspan fill="#64748b">&gt;</tspan><tspan fill="#bae6fd">VS Code &amp; HTML5</tspan><tspan fill="#64748b">&lt;/</tspan><tspan fill="#60a5fa">h1</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="246" y="310"><tspan fill="#64748b">&lt;/</tspan><tspan fill="#60a5fa">section</tspan><tspan fill="#64748b">&gt;</tspan></text>
+      <text x="226" y="336"><tspan fill="#64748b">&lt;/</tspan><tspan fill="#60a5fa">body</tspan><tspan fill="#64748b">&gt;</tspan></text>
+    </g>
+
+    <!-- Glowing HTML5 + VS Code Badge -->
+    <g transform="translate(502 252)" filter="url(#vglow)">
+      <rect width="98" height="92" rx="16" fill="url(#vscBlue)" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="49" y="48" text-anchor="middle" fill="#e0f2fe" font-family="Consolas, monospace" font-size="24" font-weight="bold">&lt;/&gt;</text>
+      <text x="49" y="72" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11" font-weight="bold">HTML5</text>
+    </g>
+
+    <!-- Status Bar -->
+    <rect x="0" y="346" width="624" height="22" rx="0" fill="#1d4ed8"/>
+    <rect x="0" y="356" width="624" height="12" rx="6" fill="#1d4ed8"/>
+    <text x="16" y="361" fill="#e0f2fe" font-family="Consolas, monospace" font-size="10">main*   HTML   UTF-8   Spaces: 2   Live Server :8080</text>
+  </g>
+</svg>
