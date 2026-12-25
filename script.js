@@ -117,6 +117,7 @@
         image: 'assets/cert-p4gn.jpg',
         desc: 'Berpartisipasi aktif mengikuti penyuluhan pencegahan, pemberantasan, penyalahgunaan, dan peredaran gelap narkoba (P4GN) di Medan.',
         link: 'assets/cert-p4gn.pdf',
+        },
         {
         id: 'cert-4',
         title: 'Automation Webinar: UiPath x IOH',
@@ -125,7 +126,6 @@
         image: 'assets/cert-uipath.jpg',
         desc: 'Berpartisipasi aktif dalam Automation Webinar: UiPath x IOH bertema "Finding Ideas with Automation Explorer".',
         link: 'assets/cert-uipath.pdf',
-      },
       },
     ],
     achievements: [
